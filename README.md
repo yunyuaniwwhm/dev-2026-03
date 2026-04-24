@@ -1,185 +1,113 @@
-# dev-2026-03
+电商零售数据清洗项目
 
-## 题目名称
+项目简介
+这是一个使用 Python 和 pandas 完成的电商零售数据清洗项目。项目基于 Kaggle 的 Online Retail II 数据集，完成了题目要求的基础数据清洗任务。
 
-Python 电商零售数据清洗：完成基础清洗并导出结果
+我完成的内容
+读取原始数据：使用 pandas 读取 `data/online_retail_II.csv` 原始数据文件。
+删除重复记录：使用 `drop_duplicates()` 方法删除了所有完全相同的记录。
+删除 Customer ID 为空的记录：通过智能列名查找，找到客户ID列并删除该列为空的记录。
+删除 Quantity <= 0 的记录：删除了数量小于等于0的无效记录。
+删除 Price <= 0 的记录：删除了单价小于等于0的无效记录。
+处理 InvoiceDate：将发票日期列转换为正确的日期时间格式。
+导出清洗结果：将清洗后的数据保存到 `output/cleaned_retail.csv`。
+输出统计信息：生成并保存了详细的清洗统计报告到 `output/summary.txt`。
 
-## 这是一道什么题
+ 我的实现思路
+1. 数据读取
+使用 `pandas.read_csv()` 函数，指定编码格式为 'ISO-8859-1' 来正确读取原始数据文件。在读取后，程序会自动检查并显示数据的所有实际列名，确保后续步骤能正确匹配。
 
-这道题主要考查：
+2. 数据清洗
+按照题目要求的顺序执行清洗步骤：
+删除重复记录：使用 `drop_duplicates()` 方法。
+删除空客户ID：通过智能列名查找功能，自动匹配不同命名格式的客户ID列（如 CustomerID、Customer ID 等），然后使用 `dropna()` 删除该列为空的行。
+删除无效数量和单价：通过智能列名查找找到数量列和单价列，使用条件筛选（`df[列] > 0`）删除无效值。
+日期格式转换：使用 `pd.to_datetime()` 将日期列转换为标准的日期时间格式。
 
-- Python 基础使用
-- pandas 读取数据
-- 基础数据清洗
-- 文件导出
-- 简单结果统计
-- README 说明能力
+在每一步清洗前后记录数据行数，从而计算出被删除的行数。
 
-本题不要求复杂数据分析，不要求画图，不要求机器学习。
+3. 导出结果
+使用 `to_csv()` 方法将清洗后的 DataFrame 导出为 CSV 文件，并设置 `index=False` 避免保存不必要的索引列。
 
-重点是：
+4. 统计信息
+将每一步清洗的删除行数、原始行数和清洗后行数整理成详细报告，同时打印在终端并写入 `summary.txt` 文件。
 
-- 你能不能把一份真实但有脏数据的数据表洗干净
-- 你能不能把结果导出来
-- 你能不能简单说明你做了什么
+运行方式
+1. 创建虚拟环境：
+bash
 
----
-
-## 数据集
-
-本题使用的数据集链接：
-
-- <https://www.kaggle.com/datasets/mashlyn/online-retail-ii-uci>
-
-为了方便开始，本仓库额外提供了一个下载脚本，你可以用 `kagglehub` 自动下载数据。
-
----
-
-## 如果这是模板仓库，你应该怎么开始
-
-### 第一步：使用模板创建你自己的仓库
-在 GitHub 页面点击：
-
-- `Use this template`
-- 创建你自己的新仓库
-
-### 第二步：克隆到本地
-
-```bash
-git clone <你的仓库地址>
-cd <你的仓库名>
-```
-
-### 第三步：创建虚拟环境（必须）
-
-请使用 `venv` 创建虚拟环境。
-
-#### Linux / macOS
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-#### Windows PowerShell
-
-```powershell
 python -m venv .venv
+
+
+2. 激活虚拟环境：
+Windows (PowerShell):
+
+bash
+
 .venv\Scripts\Activate.ps1
-```
 
-### 第四步：安装依赖
 
-```bash
+Windows (命令提示符):
+
+bash
+
+.venv\Scripts\activate
+
+
+Mac/Linux:
+
+bash
+
+source .venv/bin/activate
+
+
+3. 安装依赖：
+
+bash
+
 pip install -r requirements.txt
-```
 
-### 第五步：下载数据
 
-本仓库提供了下载脚本：
+4. 准备数据：将数据集文件 `online_retail_II.csv` 放置在项目根目录下的 `data/` 文件夹内。
 
-```bash
-python scripts/download_data.py
-```
+5. 运行程序：
 
-这个脚本会尝试使用 `kagglehub` 下载数据集，并把文件复制到：
+bash
 
-```text
-data/
-```
-
-如果你第一次使用 Kaggle 相关工具，可能需要先配置自己的 Kaggle 访问环境。
-
-### 第六步：修改 `main.py`
-
-本题重点完成：
-
-- `main.py`
-
----
-
-## 你的任务
-
-你需要完成以下内容。
-
-### 1. 读取原始数据
-使用 Python 读取 `data/` 目录中的原始数据文件。
-
-### 2. 完成基础数据清洗
-至少完成以下清洗任务：
-
-- 删除完全重复的记录
-- 删除 `Customer ID` 为空的记录
-- 删除 `Quantity` 小于等于 0 的记录
-- 删除 `Price` 小于等于 0 的记录
-- 把 `InvoiceDate` 转成正确的日期时间格式
-
-### 3. 导出清洗后的结果
-请把清洗后的结果导出到 `output/` 目录，例如：
-
-```text
-output/cleaned_retail.csv
-```
-
-### 4. 输出基础清洗统计信息
-请额外输出一份简单统计信息，例如：
-
-- 原始数据总行数
-- 清洗后数据总行数
-- 删除了多少重复数据
-- 删除了多少空客户数据
-- 删除了多少无效数量或价格数据
-
-你可以选择下面任意一种方式输出：
-
-- 直接打印到终端
-- 写到 `output/summary.txt`
-- 写到 `output/summary.json`
-
----
-
-## 运行要求
-
-你的程序至少应该能通过类似下面的方式运行：
-
-```bash
 python main.py
-```
 
----
 
-## 提交要求
+6. 查看结果：运行成功后，清洗结果将自动生成在 `output/` 目录下，包含：
+`cleaned_retail.csv`：清洗后的干净数据
+`summary.txt`：详细的清洗统计报告
 
-你需要提交：
+文件结构
 
-1. 完整源码
-2. `README.md`
-3. 清洗后的结果文件
-4. 基础统计结果
+dev-2026-03/
 
----
+├── data/                   # 原始数据目录
 
-## 评分与验收说明
+│   └── online_retail_II.csv
 
-详细内容请查看：
+├── output/                 # 输出结果目录（运行后自动生成）
 
-- [评分细则（面向 agent）](./docs/scoring.md)
-- [验收清单](./docs/checklist.md)
-- [学生 README 模板](./docs/student-readme-template.md)
+│   ├── cleaned_retail.csv
 
----
+│   └── summary.txt
 
-## 给候选人的说明
+├── .venv/                  # Python 虚拟环境
 
-这道题不是考你做复杂分析，而是看你能不能把基础数据处理做对。
+├── scripts/                # 辅助脚本目录
 
-请优先保证：
+├── main.py                 # 主程序
 
-- 先创建并使用虚拟环境
-- 程序可以运行
-- 数据能正确读取
-- 清洗步骤基本完成
-- 结果能正确导出
-- README 能说明做了什么
+├── README.md               # 项目说明
 
-如果你之前没有真正做过数据清洗，也没关系。你可以先完成最基础版本，再慢慢补统计信息。
+├── requirements.txt        # 项目依赖
+
+└── 其他配置文件...
+
+注意事项
+1. 如果虚拟环境激活失败，请检查终端类型，Windows 用户建议使用命令提示符（CMD）终端。
+2. 程序会自动智能匹配列名，即使原始数据的列名格式有差异（如大小写、空格等）也能正确处理。
+3. 程序会打印详细的运行日志，方便排查问题。
